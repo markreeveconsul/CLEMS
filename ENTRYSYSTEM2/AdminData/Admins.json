@@ -1,0 +1,22 @@
+[
+  {
+    "Username": "Consul",
+    "Password": "Admin1",
+    "Role": "Admin"
+  },
+  {
+    "Username": " DeAsis",
+    "Password": "Admin2",
+    "Role": "Admin"
+  },
+  {
+    "Username": "Ponce",
+    "Password": "Admin3",
+    "Role": "Admin"
+  },
+  {
+    "Username": "Gumahad",
+    "Password": "Admin4",
+    "Role": "Admin"
+  }
+]

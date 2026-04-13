@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    background: url('/images/bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px 0;
+}
+
+/* HEADER */
+.cec-header {
+    max-width: 1100px;
+    width: 90%;
+    padding: 18px 25px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    border-radius: 20px;
+    background: #0a285a;
+    color: white;
+}
+
+/* TITLE */
+.cec-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 600;
+    font-family: 'Times New Roman';
+}
+
+/* LOGO */
+.cec-logo {
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+    .cec-logo:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 20px rgba(255,255,255,0.8);
+    }
+
+/* CLOCK */
+.iphone-clock {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.ios-time {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.15);
+}
+
+.ios-date {
+    font-size: 12px;
+    color: rgba(255,255,255,0.9);
+}
+
+/* PANEL */
+.panel {
+    position: relative;
+    max-width: 1100px;
+    width: 90%;
+    margin-top: 20px;
+    padding: 25px;
+    border-radius: 18px;
+    background: white;
+    font-family: 'Times New Roman';
+    overflow: hidden;
+}
+
+    /* ✨ THICKER GRADIENT */
+    .panel::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 8px;
+        width: 100%;
+        background: linear-gradient(90deg, #0b3d91, #d4af37);
+    }
+
+/* INPUT */
+.input-field {
+    width: 100%;
+    height: 50px;
+    border-radius: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+/* BUTTONS */
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* BUTTON BASE */
+.btn {
+    flex: 1;
+    height: 48px;
+    border-radius: 10px;
+    border: none;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+    /* SOFTER HOVER (LESS AGGRESSIVE) */
+    .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    }
+
+/* IN BUTTON */
+.btn-in {
+    background: #16a34a;
+}
+
+    .btn-in:hover {
+        background: #22c55e;
+        box-shadow: 0 4px 12px rgba(34,197,94,0.25);
+    }
+
+/* OUT BUTTON */
+.btn-out {
+    background: #dc2626;
+}
+
+    .btn-out:hover {
+        background: #ef4444;
+        box-shadow: 0 4px 12px rgba(239,68,68,0.25);
+    }
+
+/* RECORD HEADER */
+.records-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.record-count {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0b3d91;
+    background: rgba(11,61,145,0.08);
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+/* TABLE CONTAINER */
+.table-container {
+    max-height: 320px;
+    overflow-y: auto;
+    margin-top: 15px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    position: sticky;
+    top: 0;
+    background: #0b3d91;
+    color: white;
+    padding: 14px;
+    z-index: 2;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+tr:hover {
+    background: #eef2ff;
+}
+
+/* BADGES */
+.badge {
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.badge-in {
+    background: rgba(34,197,94,0.15);
+    color: #16a34a;
+}
+
+.badge-out {
+    background: rgba(239,68,68,0.15);
+    color: #dc2626;
+}
+
+/* MESSAGES */
+.message-box {
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.success {
+    color: #16a34a;
+    background: transparent;
+}
+
+.error {
+    color: #dc2626;
+    background: transparent;
+}
+.btn-logout {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    display: none;
+    background: red;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 999;
+}
+
+    .btn-logout:hover {
+        background: darkred;
+    }

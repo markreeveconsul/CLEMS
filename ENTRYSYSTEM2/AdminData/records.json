@@ -1,0 +1,20 @@
+[
+  {
+    "Name": "Mark Reeve Consul",
+    "StudentId": "1223344",
+    "Action": "IN",
+    "Timestamp": "2026-03-27T21:43:33.3750724+08:00"
+  },
+  {
+    "Name": "Generry Sarigumba",
+    "StudentId": "2235735",
+    "Action": "OUT",
+    "Timestamp": "2026-03-27T21:43:37.9437396+08:00"
+  },
+  {
+    "Name": "Mark Reeve Consul",
+    "StudentId": "1223344",
+    "Action": "IN",
+    "Timestamp": "2026-04-05T21:09:01.3220202+08:00"
+  }
+]

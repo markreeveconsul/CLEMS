@@ -1,0 +1,178 @@
+﻿@page
+@model ENTRYSYSTEM2.Pages.IndexModel
+@{
+    ViewData["Title"] = "CEC Library Entry System";
+}
+
+<link rel="stylesheet" href="~/css/site.css">
+
+    <header class="cec-header">
+
+        <!-- LOGO (ADMIN UNLOCK) -->
+        <img src="/logo/logo.png"
+             class="cec-logo"
+             ondblclick="adminUnlock()" />
+
+        <h1 class="cec-title">CEBU EASTERN COLLEGE</h1>
+
+        <div class="iphone-clock">
+            <div id="clock" class="ios-time"></div>
+            <div id="date" class="ios-date"></div>
+        </div>
+
+    </header>
+
+    <!-- 🚪 LOGOUT BUTTON -->
+    <form method="post" asp-page-handler="Logout">
+        <button type="submit" id="logoutBtn" class="btn-logout">
+            Logout
+        </button>
+    </form>
+
+    <main>
+
+        <!-- STUDENT PANEL -->
+        <section class="panel">
+
+            <h2>Student Access Control</h2>
+
+            <form method="post" id="entryForm">
+
+                <input asp-for="StudentId"
+                       id="studentId"
+                       class="input-field"
+                       placeholder="Enter Student ID"
+                       autocomplete="off"
+                       required />
+
+                <div class="button-group">
+                    <button class="btn btn-in" name="Action" value="IN">Time In</button>
+                    <button class="btn btn-out" name="Action" value="OUT">Time Out</button>
+                </div>
+
+            </form>
+
+            <div id="namePreview" class="message-box"></div>
+
+            @if (!string.IsNullOrEmpty(Model.Message))
+            {
+                <div id="systemMessage" class="message-box notify">
+                    @Model.Message
+                </div>
+            }
+
+        </section>
+
+        <!-- RECORDS PANEL -->
+        <section class="panel">
+
+            <div class="records-header">
+                <h2>Entry Records</h2>
+                <span class="record-count">Total: @Model.TotalRecords</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>ID</th>
+                            <th>Action</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var r in Model.Records)
+                        {
+                            <tr>
+                                <td>@r.Name</td>
+                                <td>@r.StudentId</td>
+
+                                <td>
+                                    <span class="badge @(r.Action == "IN" ? "badge-in" : "badge-out")">
+                                        @r.Action
+                                    </span>
+                                </td>
+
+                                <td>@r.Timestamp</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        /* CLOCK */
+        function updateClock() {
+            const now = new Date();
+            document.getElementById("clock").innerText = now.toLocaleTimeString();
+            document.getElementById("date").innerText = now.toDateString();
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        /* NAME PREVIEW */
+        document.getElementById("studentId").addEventListener("input", async function () {
+
+            const id = this.value.trim();
+            const preview = document.getElementById("namePreview");
+
+            if (id.length < 3) {
+                preview.innerText = "";
+                return;
+            }
+
+            const res = await fetch(`?handler=NameById&studentId=${id}`);
+            const data = await res.json();
+
+            preview.innerText = data.name
+                ? "👋 Hello, " + data.name
+                : "❌ Not found";
+
+            preview.style.color = data.name ? "green" : "red";
+        });
+
+        /* 🚫 BLOCK ENTER KEY */
+        document.getElementById("studentId").addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        /* ADMIN UNLOCK */
+        function adminUnlock() {
+            const pass = prompt("Enter admin password:");
+
+            const adminPassword = "123"; // change anytime
+
+            if (pass === adminPassword) {
+                document.getElementById("logoutBtn").style.display = "block";
+                alert("Admin unlocked!");
+            } else {
+                alert("Wrong password!");
+            }
+        }
+
+        /* AUTO HIDE MESSAGE */
+        const msg = document.getElementById("systemMessage");
+
+        if (msg) {
+            const type = "@TempData["MsgType"]";
+
+            if (type === "success") msg.classList.add("success");
+            if (type === "error") msg.classList.add("error");
+
+            setTimeout(() => {
+                msg.style.display = "none";
+            }, 3000);
+        }
+
+    </script>
